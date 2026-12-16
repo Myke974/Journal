@@ -1,32 +1,157 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>Myke974 Links</title>
-  <style>
-    body { background: #0f0f0f; color: #fff; font-family: sans-serif; text-align: center; padding: 2em; }
-    .link { display: flex; align-items: center; justify-content: center; margin: 1em 0; font-size: 1.2em; text-decoration: none; color: #0ff; }
-    .logo { width: 24px; height: 24px; margin-right: 0.6em; vertical-align: middle; filter: invert(1); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d12">
+<title>Myke974 — Liens</title>
+<meta name="description" content="Tous les liens de Myke974 : site principal, Trading Desk A.R.E.M.974, réseaux et soutien crypto.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Myke974 — Liens">
+<meta property="og:description" content="Site principal, Trading Desk, réseaux et soutien.">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#080d12; --panel:rgba(14,22,29,.82); --panel-solid:#101820;
+    --text:#edf5f5; --muted:#a4b2b8; --line:rgba(178,219,222,.13);
+    --cyan:#70f0df; --green:#b6f67a; --blue:#83baff; --radius:20px;
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;color:var(--text);line-height:1.6;
+    background:
+      radial-gradient(ellipse at 82% 2%,rgba(24,95,94,.20),transparent 38rem),
+      radial-gradient(ellipse at 0% 48%,rgba(30,77,101,.14),transparent 36rem),
+      var(--bg);}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:linear-gradient(rgba(172,221,220,.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(172,221,220,.03) 1px,transparent 1px);
+    background-size:54px 54px;
+    -webkit-mask-image:linear-gradient(to bottom,black,transparent 85%);
+    mask-image:linear-gradient(to bottom,black,transparent 85%);}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+  .wrap{width:min(960px,100%);margin:0 auto;padding:0 28px}
+  /* hero */
+  .hero{padding:76px 0 40px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;
+    color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+  .signal{position:relative;width:8px;height:8px;border-radius:50%;background:var(--green);
+    box-shadow:0 0 12px rgba(182,246,122,.85)}
+  .signal::after{content:"";position:absolute;inset:-5px;border:1px solid rgba(182,246,122,.5);
+    border-radius:inherit;animation:pulse 2.4s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+  h1{margin:0 0 14px;font-size:clamp(3rem,9vw,5.4rem);font-weight:760;letter-spacing:-.06em;line-height:1}
+  h1 span{color:var(--cyan)}
+  .lead{margin:0;max-width:560px;color:var(--muted);font-size:clamp(1rem,2.2vw,1.18rem)}
+  /* cards */
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:26px 0 0}
+  .card{position:relative;display:block;border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 26px 22px;background:linear-gradient(180deg,rgba(16,24,32,.92),rgba(10,17,23,.86));
+    transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+  .card:hover,.card:focus-visible{transform:translateY(-3px);border-color:rgba(112,240,223,.5);
+    box-shadow:0 18px 50px rgba(0,0,0,.42),0 0 0 1px rgba(112,240,223,.12)}
+  .kicker{display:inline-block;color:var(--cyan);font-size:11px;font-weight:800;
+    letter-spacing:.17em;text-transform:uppercase;margin-bottom:8px}
+  .card h2{margin:0 0 8px;font-size:clamp(1.25rem,2.6vw,1.6rem);font-weight:720;letter-spacing:-.025em;
+    overflow-wrap:anywhere}
+  .card p{margin:0 0 18px;color:var(--muted);font-size:15px}
+  .go{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-weight:700;font-size:14px}
+  .go i{font-style:normal;transition:transform .2s ease}
+  .card:hover .go i{transform:translateX(4px)}
+  /* link rows */
+  .list{display:grid;gap:10px;margin:18px 0 0}
+  .row{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:16px;
+    padding:12px 16px;background:rgba(14,22,29,.6);transition:border-color .2s ease,background .2s ease}
+  .row:hover,.row:focus-visible{border-color:rgba(112,240,223,.45);background:rgba(19,30,40,.92)}
+  .badge{display:grid;place-items:center;flex:0 0 auto;width:40px;height:40px;border-radius:12px;
+    border:1px solid rgba(112,240,223,.3);background:linear-gradient(145deg,rgba(112,240,223,.18),rgba(112,240,223,.03));
+    color:var(--cyan);font-size:13px;font-weight:800;letter-spacing:.04em}
+  .row .t{display:flex;flex-direction:column;min-width:0;flex:1}
+  .row .t b{font-size:15px;font-weight:700}
+  .row .t em{font-style:normal;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+  .arw{color:var(--muted);font-size:18px}
+  .row:hover .arw{color:var(--cyan)}
+  /* donate card */
+  .donate{margin:18px 0 0;border-top:3px solid var(--cyan)}
+  footer{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;
+    margin:58px 0 0;padding:22px 0 34px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:13px}
+  footer a{color:var(--cyan)}
+  @media (max-width:680px){
+    .wrap{padding:0 18px}
+    .hero{padding:48px 0 26px}
+    .grid2{grid-template-columns:1fr}
+    .card{padding:22px}
+  }
+</style>
 </head>
 <body>
-  <h1>🔗 Follow Myke974</h1>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow"><span class="signal"></span>A.R.E.M.974 · La Réunion</p>
+    <h1>Myke<span>974</span></h1>
+    <p class="lead">Systèmes, automatisation, IA &amp; trading technology.<br>Tous mes liens, un seul endroit.</p>
+  </header>
 
-  <a class="link" href="https://x.com/myke974" target="_blank">
-    <img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/x.svg" alt="X logo"> Twitter / X
-  </a>
-  <a class="link" href="https://facebook.com/myke974" target="_blank">
-    <img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/facebook.svg" alt="Facebook logo"> Facebook
-  </a>
-  <a class="link" href="https://github.com/myke974" target="_blank">
-    <img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" alt="GitHub logo"> GitHub
-  </a>
-  <a class="link" href="https://t.me/+PFjc4UllBb44ZDdk" target="_blank">
-    <img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/telegram.svg" alt="Telegram logo"> Telegram Journal
-  </a>
+  <main>
+    <section class="grid2" aria-label="Sites">
+      <a class="card" href="https://myke974.arem974.org/" rel="noopener">
+        <span class="kicker">Site principal</span>
+        <h2>myke974.arem974.org</h2>
+        <p>Parcours, projets et expertise : infrastructure Linux, automatisation, IA, trading technology.</p>
+        <span class="go">Ouvrir le site <i>→</i></span>
+      </a>
+      <a class="card" href="https://trading.arem974.org/" rel="noopener">
+        <span class="kicker">Trading Desk</span>
+        <h2>trading.arem974.org</h2>
+        <p>Dashboard temps réel : comptes prop-firm, stratégies, performance de l'exécution.</p>
+        <span class="go">Ouvrir le desk <i>→</i></span>
+      </a>
+    </section>
 
-  <a class="link" href="donations.html" target="_blank">
-    <img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/bitcoin.svg" alt="Donate logo"> Donate (Crypto)
-  </a>
+    <section class="list" aria-label="Réseaux et contact">
+      <a class="row" href="https://x.com/myke974" rel="noopener">
+        <span class="badge">X</span>
+        <span class="t"><b>X / Twitter</b><em>@myke974</em></span>
+        <span class="arw">↗</span>
+      </a>
+      <a class="row" href="https://facebook.com/myke974" rel="noopener">
+        <span class="badge">f</span>
+        <span class="t"><b>Facebook</b><em>/myke974</em></span>
+        <span class="arw">↗</span>
+      </a>
+      <a class="row" href="https://github.com/Myke974" rel="noopener">
+        <span class="badge">GH</span>
+        <span class="t"><b>GitHub</b><em>Myke974</em></span>
+        <span class="arw">↗</span>
+      </a>
+      <a class="row" href="https://t.me/+PFjc4UllBb44ZDdk" rel="noopener">
+        <span class="badge">TG</span>
+        <span class="t"><b>Journal Telegram</b><em>Canal public</em></span>
+        <span class="arw">↗</span>
+      </a>
+      <a class="row" href="mailto:contact@arem974.org">
+        <span class="badge">@</span>
+        <span class="t"><b>Email</b><em>contact@arem974.org</em></span>
+        <span class="arw">↗</span>
+      </a>
+    </section>
+
+    <a class="card donate" href="donations.html">
+      <span class="kicker">Soutenir</span>
+      <h2>Faire un don en crypto</h2>
+      <p>Une seule adresse EVM (MetaMask), sur les réseaux à frais réduits : Polygon, Base, Arbitrum, BNB Chain.</p>
+      <span class="go">Voir l'adresse &amp; les QR <i>→</i></span>
+    </a>
+  </main>
+
+  <footer>
+    <span>© 2026 Mickaël D. Pierre — Myke974</span>
+    <span><a href="https://arem974.org/">A.R.E.M.974</a></span>
+  </footer>
+</div>
 </body>
 </html>

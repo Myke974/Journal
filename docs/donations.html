@@ -1,87 +1,171 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Crypto Donations - Myke974</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #0d1117;
-      color: #c9d1d9;
-      margin: 0;
-      padding: 2rem;
-      max-width: 600px;
-      margin: auto;
-    }
-    h1 {
-      color: #58a6ff;
-      text-align: center;
-    }
-    .donation-box {
-      background: #161b22;
-      border: 1px solid #30363d;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-      border-radius: 8px;
-    }
-    .donation-box h2 {
-      margin-top: 0;
-      color: #ffa657;
-    }
-    .label {
-      font-weight: bold;
-      color: #8b949e;
-    }
-    .coming-soon {
-      color: #8b949e;
-      font-style: italic;
-    }
-    code {
-      background: #21262d;
-      padding: 0.2rem 0.4rem;
-      border-radius: 4px;
-      word-break: break-all;
-      display: inline-block;
-      margin-bottom: 0.3rem;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d12">
+<title>Soutenir Myke974 — Dons crypto</title>
+<meta name="description" content="Soutenir Myke974 en crypto : une adresse EVM, QR par réseau (Polygon, Base, Arbitrum, BNB Chain).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Soutenir Myke974">
+<meta property="og:description" content="Don crypto — adresse EVM unique, réseaux à frais réduits.">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#080d12; --panel:rgba(14,22,29,.82); --panel-solid:#101820;
+    --text:#edf5f5; --muted:#a4b2b8; --line:rgba(178,219,222,.13);
+    --cyan:#70f0df; --green:#b6f67a; --blue:#83baff; --radius:20px;
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;color:var(--text);line-height:1.6;
+    background:
+      radial-gradient(ellipse at 82% 2%,rgba(24,95,94,.20),transparent 38rem),
+      radial-gradient(ellipse at 0% 48%,rgba(30,77,101,.14),transparent 36rem),
+      var(--bg);}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:linear-gradient(rgba(172,221,220,.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(172,221,220,.03) 1px,transparent 1px);
+    background-size:54px 54px;
+    -webkit-mask-image:linear-gradient(to bottom,black,transparent 85%);
+    mask-image:linear-gradient(to bottom,black,transparent 85%);}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+  .wrap{width:min(960px,100%);margin:0 auto;padding:0 28px}
+  .top{padding:26px 0 0}
+  .back{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;font-weight:600}
+  .back:hover{color:var(--cyan)}
+  .hero{padding:34px 0 26px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;
+    color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+  .signal{width:8px;height:8px;border-radius:50%;background:var(--green);
+    box-shadow:0 0 12px rgba(182,246,122,.85)}
+  h1{margin:0 0 14px;font-size:clamp(2.4rem,7vw,4.4rem);font-weight:760;letter-spacing:-.055em;line-height:1.02}
+  h1 span{color:var(--cyan)}
+  .lead{margin:0;max-width:600px;color:var(--muted);font-size:clamp(1rem,2.2vw,1.15rem)}
+  .kicker{display:inline-block;color:var(--cyan);font-size:11px;font-weight:800;
+    letter-spacing:.17em;text-transform:uppercase;margin-bottom:10px}
+  /* wallet block */
+  .wallet{border:1px solid var(--line);border-top:3px solid var(--cyan);border-radius:var(--radius);
+    padding:24px 26px;margin:8px 0 0;background:linear-gradient(180deg,rgba(16,24,32,.94),rgba(10,17,23,.86))}
+  .addr{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  .addr code{flex:1 1 320px;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+    background:#0b141d;color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:clamp(.82rem,2.4vw,1.05rem);letter-spacing:.01em;overflow-wrap:anywhere;user-select:all}
+  #copy{border:0;border-radius:12px;padding:12px 20px;background:var(--cyan);color:#06110f;
+    font:inherit;font-weight:800;font-size:14px;cursor:pointer;transition:transform .15s ease,filter .15s ease}
+  #copy:hover{filter:brightness(1.08)}
+  #copy:active{transform:translateY(1px)}
+  .note{margin:14px 0 0;color:var(--muted);font-size:13.5px}
+  .note b{color:var(--text)}
+  /* chain grid */
+  h2.sec{margin:36px 0 14px;font-size:clamp(1.15rem,3vw,1.45rem);font-weight:720;letter-spacing:-.02em}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .chain{display:flex;align-items:center;gap:18px;border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;background:rgba(14,22,29,.72);transition:border-color .2s ease,transform .2s ease}
+  .chain:hover{border-color:rgba(112,240,223,.45);transform:translateY(-2px)}
+  .chain img{flex:0 0 auto;width:132px;height:132px;border-radius:14px;background:#fff;padding:6px;
+    image-rendering:pixelated}
+  .chain h3{margin:0 0 4px;font-size:1.15rem;font-weight:740;letter-spacing:-.02em}
+  .chain .meta{margin:0 0 8px;color:var(--muted);font-size:13px}
+  .chain .tag{display:inline-block;border:1px solid rgba(112,240,223,.35);border-radius:999px;
+    padding:3px 10px;color:var(--cyan);font-size:11.5px;font-weight:700}
+  .warn{margin:22px 0 0;border:1px solid rgba(240,180,41,.35);border-radius:16px;padding:14px 18px;
+    background:rgba(240,180,41,.06);color:var(--muted);font-size:13.5px}
+  .warn b{color:#f0b429}
+  footer{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;
+    margin:54px 0 0;padding:22px 0 34px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:13px}
+  footer a{color:var(--cyan)}
+  @media (max-width:680px){
+    .wrap{padding:0 18px}
+    .grid2{grid-template-columns:1fr}
+    .chain img{width:112px;height:112px}
+  }
+</style>
 </head>
 <body>
+<div class="wrap">
+  <div class="top"><a class="back" href="index.html">← Myke974</a></div>
 
-  <h1>Support Myke974 Work 💸</h1>
+  <header class="hero">
+    <p class="eyebrow"><span class="signal"></span>Don crypto · EVM</p>
+    <h1>Soutenir <span>Myke974</span></h1>
+    <p class="lead">Une seule adresse, valable sur tous les réseaux EVM. Les réseaux à frais réduits sont proposés ci-dessous — pas Ethereum mainnet.</p>
+  </header>
 
- <div class="donation-box">
-  <h2>XRP</h2>
+  <main>
+    <section class="wallet" aria-label="Adresse du wallet">
+      <span class="kicker">Adresse EVM · MetaMask</span>
+      <div class="addr">
+        <code id="addr">0x54d09f84af8506AbaAc6e45470B475793cbF396D</code>
+        <button id="copy" type="button">Copier</button>
+      </div>
+      <p class="note">Vérifiez toujours : l'adresse commence par <b>0x54d0</b> et finit par <b>F396D</b>. Le reste ne change jamais.</p>
+    </section>
 
-  <img src="XRP_jade_QR.png" alt="XRP QR Code"
-     style="display: block; margin: 0 auto 1rem auto; width: 180px; height: auto; border-radius: 8px;">
+    <h2 class="sec">Choisir le réseau</h2>
+    <div class="grid2">
+      <article class="chain">
+        <img src="qr-polygon.svg" alt="QR code Polygon — 0x54d09f84af8506AbaAc6e45470B475793cbF396D" loading="lazy" width="132" height="132">
+        <div>
+          <h3>Polygon</h3>
+          <p class="meta">chainId 137 · POL</p>
+          <span class="tag">Frais &lt; 0,01 $</span>
+        </div>
+      </article>
+      <article class="chain">
+        <img src="qr-base.svg" alt="QR code Base — 0x54d09f84af8506AbaAc6e45470B475793cbF396D" loading="lazy" width="132" height="132">
+        <div>
+          <h3>Base</h3>
+          <p class="meta">chainId 8453 · ETH</p>
+          <span class="tag">Frais très bas</span>
+        </div>
+      </article>
+      <article class="chain">
+        <img src="qr-arbitrum.svg" alt="QR code Arbitrum One — 0x54d09f84af8506AbaAc6e45470B475793cbF396D" loading="lazy" width="132" height="132">
+        <div>
+          <h3>Arbitrum One</h3>
+          <p class="meta">chainId 42161 · ETH</p>
+          <span class="tag">Frais très bas</span>
+        </div>
+      </article>
+      <article class="chain">
+        <img src="qr-bnb.svg" alt="QR code BNB Smart Chain — 0x54d09f84af8506AbaAc6e45470B475793cbF396D" loading="lazy" width="132" height="132">
+        <div>
+          <h3>BNB Smart Chain</h3>
+          <p class="meta">chainId 56 · BNB</p>
+          <span class="tag">Frais &lt; 0,05 $</span>
+        </div>
+      </article>
+    </div>
 
-  <div class="label">Deposit Address:</div>
-  <code>rNxp4h8apvRis6mJf9Sh8C6iRxfrDWN7AV</code>
+    <p class="note">Chaque QR encode <code>ethereum:0x54d0…@chainId</code> : le wallet remplit l'adresse <b>et</b> le réseau. Vous pouvez aussi copier l'adresse et choisir le réseau à la main.</p>
+    <p class="warn"><b>Important :</b> une même adresse sur tous les réseaux EVM. Envoyer un token sur un réseau qui n'est pas celui affiché par le wallet peut rendre les fonds irrécupérables sans aide technique.</p>
+  </main>
 
-  <div class="label">Destination Tag:</div>
-  <code>470785736</code>
-
-  <div class="label">Network:</div>
-  <code>XRP Ledger</code>
+  <footer>
+    <span>© 2026 Mickaël D. Pierre — Myke974</span>
+    <span><a href="index.html">Tous les liens</a></span>
+  </footer>
 </div>
-
-
-  <div class="donation-box">
-    <h2>DOGE</h2>
-    <div class="coming-soon">Coming soon 🐶</div>
-  </div>
-
-  <div class="donation-box">
-    <h2>SOL</h2>
-    <div class="coming-soon">Coming soon ☀️</div>
-  </div>
-
-  <div class="donation-box">
-    <h2>BTC</h2>
-    <div class="coming-soon">Coming soon ₿</div>
-  </div>
-
+<script>
+  const btn = document.getElementById('copy');
+  const addr = document.getElementById('addr');
+  btn.addEventListener('click', async () => {
+    const v = addr.textContent.trim();
+    try {
+      await navigator.clipboard.writeText(v);
+      btn.textContent = 'Copié ✓';
+    } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(addr);
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Ctrl+C';
+    }
+    setTimeout(() => { btn.textContent = 'Copier'; }, 1800);
+  });
+</script>
 </body>
 </html>
